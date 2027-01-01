@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { categories, getFeaturedProducts } from "@/data/products";
-import { getLatestPosts } from "@/data/posts";
+import { getLatestPosts, posts } from "@/data/posts";
 import ProductCard from "@/components/ProductCard";
 import HeroBackground from "@/components/HeroBackground";
 import EmailCaptureSection from "@/components/EmailCaptureSection";
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const featured = getFeaturedProducts(6);
   const latestPosts = getLatestPosts(4);
+  const guideGroups = Object.entries(posts.reduce<Record<string, typeof posts>>((acc, p) => { (acc[p.category] ||= []).push(p); return acc; }, {})).sort((x, y) => y[1].length - x[1].length);
 
   return (
     <>
@@ -135,7 +136,28 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-      
+      {/* Todas las guías por tema (enlaza las 60 guías desde la portada) */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+        <h2 className="text-2xl font-extrabold text-gray-900 mb-2">Todas las guías por tema</h2>
+        <p className="text-gray-600 mb-8">{posts.length} guías sobre cuidados, alimentación, salud y accesorios para perros y gatos.</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {guideGroups.map(([category, items]) => (
+            <div key={category}>
+              <h3 className="font-bold text-gray-900 mb-2">{category}</h3>
+              <ul className="space-y-1.5 text-sm">
+                {items.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/blog/${p.slug}`} className="text-cyan-700 hover:text-cyan-900 hover:underline">
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* LEAD MAGNET — Captura de email */}
       <EmailCaptureSection />
 
