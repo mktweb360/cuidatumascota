@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       type: "article",
       publishedTime: post.date,
+      ...(post.updated ? { modifiedTime: post.updated } : {}),
       url: `https://www.cuidatumascota.es/blog/${post.slug}`,
       // og:image y twitter:image los genera app/blog/[slug]/opengraph-image.tsx (título + foto del post).
     },
@@ -1319,7 +1320,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     url: `https://www.cuidatumascota.es/blog/${slug}`,
     mainEntityOfPage: `https://www.cuidatumascota.es/blog/${slug}`,
     author: AUTHOR,
