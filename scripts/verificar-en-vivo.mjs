@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 const base = (process.argv[2] || "").replace(/\/$/, "");
 if (!base) { console.error("Falta la URL base."); process.exit(2); }
 const max = Number((process.argv.find((a) => a.startsWith("--max=")) || "").split("=")[1]) || Infinity;
-const TAG = "cclaserdepi01-21";
+const TAG = "cuidatumascota-21";
 const ga = (readFileSync("components/Analytics.tsx", "utf8").match(/GA_ID = "(G-[A-Z0-9]+)"/) || [])[1];
 if (!ga) { console.error("No encuentro GA_ID en components/Analytics.tsx"); process.exit(2); }
 

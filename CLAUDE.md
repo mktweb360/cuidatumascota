@@ -40,7 +40,7 @@ Las excepciones justificadas van en `scripts/compliance-allow.json`, con el moti
 
 - **Amazon Associates:**
   - Sin precios, valoraciones ni número de reseñas escritos a mano.
-  - Los enlaces siempre con `amazonLink(ASIN)`, que lleva el tag `cclaserdepi01-21`.
+  - Los enlaces siempre con `amazonLink(ASIN)`, que lleva el tag `cuidatumascota-21`.
   - En redes, nunca un enlace de afiliado directo: siempre la URL de la guía con UTM.
 - **Productos nuevos:**
   - Solo con botón de compra en Amazon.es el día del alta.
